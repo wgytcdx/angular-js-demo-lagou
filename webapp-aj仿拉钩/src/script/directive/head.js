@@ -10,6 +10,7 @@ angular.module('app').directive('appHead', ['cache', function (cache) {
     templateUrl: 'view/template/head.html',
     link: function ($scope) {
       $scope.name = cache.get('name') || '';
+      $scope.image = cache.get('image') || 'image/head.png';
     }
-  }
+  };
 }]);

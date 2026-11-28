@@ -1,17 +1,56 @@
-@defaultColor: #fff;
-@headBgColor: #12d5b5;
-@warnColor: #feae11;
-@muteColor: #9f9191;
-@lineColor: #d4d4d4;
-@highlightBgColor: #dbf9f4;
-@highlightColor: #01c2a3;
-@bodyBgColor: #eee;
-@listLineColor: #ddd;
-@btnColor: #def8f5;
-@dangerColor: red;
-@tabBgColor: #f7f7f7;
-@sheetBgColor: #f1f2f3;
-@sheetColor: #1063e5;
-@btnBgColor: rgba(18, 213, 181, 0.3);
-@formBgColor: rgba(0, 0, 0, 0.1);
-@iconBgColor: rgba(0, 0, 0, 0.3);
+/* Semantic color tokens */
+@brandPrimary: #00B38A;
+@brandText: #007A5E;
+@brandHover: #009A76;
+@brandTint: #E6F7F3;
+@salaryColor: #FF5A36;
+@warnColor: #F59E0B;
+@dangerColor: #E5484D;
+@dangerTint: #FEF2F2;
+@textPrimary: #1F2329;
+@textSecondary: #5C626B;
+@textMuted: #8C939D;
+@pageBg: #F5F6F7;
+@surfaceColor: #FFFFFF;
+@dividerColor: #EBEDF0;
+@activeBg: #F2F3F5;
+@disabledBg: #C9CDD4;
+
+/* Legacy variable aliases for backward compatibility */
+@defaultColor: @surfaceColor;
+@headBgColor: @brandPrimary;
+@muteColor: @textMuted;
+@lineColor: @dividerColor;
+@highlightBgColor: @brandTint;
+@highlightColor: @brandText;
+@bodyBgColor: @pageBg;
+@listLineColor: @dividerColor;
+@btnColor: @brandTint;
+@tabBgColor: @surfaceColor;
+@sheetBgColor: @pageBg;
+@sheetColor: @textPrimary;
+@btnBgColor: rgba(0, 179, 138, 0.12);
+@formBgColor: rgba(255, 255, 255, 0.96);
+@iconBgColor: #F2F4F7;
+
+/* Spacing scale */
+@space-xs: 4px;
+@space-sm: 8px;
+@space-md: 12px;
+@space-lg: 16px;
+@space-xl: 24px;
+
+/* Layout heights */
+@headHeight: 48px;
+@searchBarHeight: 52px;
+@tabHeight: 44px;
+@footHeight: 56px;
+@ctaBarHeight: 64px;
+
+/* Z-index layers */
+@zHeader: 20;
+@zTab: 19;
+@zFooter: 20;
+@zSheetBackdrop: 90;
+@zSheetPanel: 100;
+@zToast: 120;

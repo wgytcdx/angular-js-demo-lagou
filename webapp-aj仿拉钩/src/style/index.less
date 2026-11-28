@@ -1,18 +1,5 @@
-@import "template/head.less";
-@import "template/foot.less";
-@import "template/positionList.less";
 @import "variable.less";
-@import "position.less";
-@import "template/positionInfo.less";
-@import "template/company.less";
-@import "template/positionClass.less";
-@import "search.less";
-@import "template/tab.less";
-@import "template/sheet.less";
-@import "login.less";
-@import "register.less";
-@import "me.less";
-@import "post.less";
+@import "property.less";
 
 .fs(@px) {
   font-size: unit(@px / 37.5, rem);
@@ -33,25 +20,31 @@
 .mt(@px) {
   margin-top: unit(@px / 37.5, rem);
 }
+
 .mr(@px) {
   margin-right: unit(@px / 37.5, rem);
 }
+
 .mb(@px) {
   margin-bottom: unit(@px / 37.5, rem);
 }
+
 .ml(@px) {
-  margin-top: unit(@px / 37.5, rem);
+  margin-left: unit(@px / 37.5, rem);
 }
 
 .pt(@px) {
   padding-top: unit(@px / 37.5, rem);
 }
+
 .pr(@px) {
   padding-right: unit(@px / 37.5, rem);
 }
+
 .pb(@px) {
   padding-bottom: unit(@px / 37.5, rem);
 }
+
 .pl(@px) {
   padding-left: unit(@px / 37.5, rem);
 }
@@ -59,25 +52,127 @@
 .va-t {
   vertical-align: top;
 }
+
 .va-m {
   vertical-align: middle;
 }
+
 .va-b {
   vertical-align: bottom;
 }
 
-html, body {
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
+  touch-action: manipulation;
 }
 
 body {
-  .fs(14);
+  width: 100%;
+  min-height: 100vh;
   margin: 0;
-  background-color: @bodyBgColor;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: @textPrimary;
+  background-color: @pageBg;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, button {
+  padding: 0;
+  font: inherit;
+  border: none;
+  outline: none;
 }
 
 button {
-  border: none;
-  outline: none;
+  cursor: pointer;
+  background: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-with-foot {
+  min-height: 100vh;
+  padding-bottom: calc(~"@{footHeight} + env(safe-area-inset-bottom) + 12px");
+}
+
+.page-with-cta {
+  min-height: 100vh;
+  padding-bottom: calc(~"@{ctaBarHeight} + env(safe-area-inset-bottom) + 16px");
+}
+
+.page-sub {
+  min-height: 100vh;
+  padding-bottom: 16px;
+}
+
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(~"@{footHeight} + env(safe-area-inset-bottom) + 24px");
+  transform: translateX(-50%);
+  z-index: @zToast;
+  max-width: 90%;
+  width: max-content;
+  padding: 9px 16px;
+  border-radius: 20px;
+  background-color: rgba(31, 35, 41, 0.88);
+  color: @surfaceColor;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+  pointer-events: none;
+}
+
+@import "template/head.less";
+@import "template/foot.less";
+@import "template/positionList.less";
+@import "position.less";
+@import "template/positionInfo.less";
+@import "template/company.less";
+@import "template/positionClass.less";
+@import "search.less";
+@import "template/tab.less";
+@import "template/sheet.less";
+@import "login.less";
+@import "register.less";
+@import "me.less";
+@import "post.less";
+
+@media (min-width: 540px) {
+  body {
+    background-color: #E5E7EB;
+  }
+
+  ui-view {
+    display: block;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: @pageBg;
+    box-shadow: 0 0 24px rgba(15, 23, 42, 0.08);
+    position: relative;
+  }
+
+  .foot,
+  .bottom-cta,
+  .sheet,
+  .sheet .wrap {
+    max-width: 480px;
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }

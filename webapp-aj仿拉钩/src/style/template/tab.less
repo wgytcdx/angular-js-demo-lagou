@@ -1,21 +1,57 @@
 .tab {
-  background-color: @tabBgColor;
+  position: sticky;
+  top: @headHeight;
+  z-index: @zTab;
+  background-color: @surfaceColor;
+  border-bottom: 1px solid @dividerColor;
   display: flex;
   flex-direction: row;
-  position: fixed;
   margin: 0;
   padding: 0;
-  left: 0;
-  right: 0;
-  top:0;
-  .mt(40);
+  list-style: none;
+
   li {
-    flex:1;
-    .h(40);
-    .lh(40);
-    border-bottom: 2px solid @tabBgColor;
+    flex: 1;
+    height: @tabHeight;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 6px;
+    font-size: 13px;
+    color: @textSecondary;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+
+    &:active {
+      background-color: @activeBg;
+    }
+
+    .tab-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tab-caret {
+      width: 0;
+      height: 0;
+      flex-shrink: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid @textMuted;
+      transition: border-top-color 0.15s;
+    }
+
     &.active {
-      border-bottom: 2px solid @headBgColor;
+      color: @brandText;
+      font-weight: 600;
+      border-bottom-color: @brandPrimary;
+
+      .tab-caret {
+        border-top-color: @brandText;
+      }
     }
   }
 }

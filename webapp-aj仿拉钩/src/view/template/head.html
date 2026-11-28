@@ -1,5 +1,11 @@
 <div class="head">
-    <span ng-hide="name" class="text">10秒定制职位</span>
-    <button ng-hide="name" class="custom f-r" ui-sref="login">去登录</button>
-    <span ng-show="name" ng-bind="'你好,' + name" class="f-r text"></span>
+    <div class="head-left">
+        <span class="head-brand">拉勾</span>
+        <span ng-hide="name" class="text">10秒定制职位</span>
+    </div>
+    <button type="button" ng-hide="name" class="custom" ui-sref="login">去登录</button>
+    <a ng-show="name" class="user-entry" ui-sref="me">
+        <img class="user-avatar" ng-src="{{image || 'image/head.png'}}" alt="">
+        <span class="user-name" ng-bind="name"></span>
+    </a>
 </div>

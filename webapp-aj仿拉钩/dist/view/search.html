@@ -1,9 +1,18 @@
-<div class="search-bar">
-    <button ng-click="name=''; search()">取消</button>
-    <input ng-model="name" type="text" placeholder="搜索职位/公司城市">
-    <button ng-click="search()" class="ta-l"><img class="d-ib va-m" src="image/search.png" alt=""><span class="va-m">搜索</span></button>
+<div class="search-page page-with-foot">
+    <div class="search-bar">
+        <button type="button" class="cancel-btn" ng-click="resetSearch()">取消</button>
+        <form class="search-input-wrap" ng-submit="search()">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input ng-model="name" ng-change="search()" type="search" placeholder="搜索职位 / 公司 / 城市">
+            <button type="button" class="clear-btn" ng-show="name" ng-click="name=''; search()" aria-label="清空搜索词">&times;</button>
+        </form>
+        <button type="button" class="submit-btn" ng-click="search()">搜索</button>
+    </div>
+    <div app-tab list="tabList" has-dropdown="true" active-map="activeTabMap" tab-click="tClick(id, name)"></div>
+    <div app-position-list filter-obj="filterObj" data="positionList" loading="loading" empty-text="暂无匹配职位，试试调整搜索词或筛选条件" empty-action-text="重置筛选" empty-action="resetSearch()"></div>
 </div>
-<div app-tab list="tabList" tab-click="tClick(id, name)"></div>
-<div app-position-list filter-obj="filterObj" data="positionList" style="padding-top: 82px"></div>
 <div app-foot></div>
-<div app-sheet list="sheet.list" visible="sheet.visible" select="sClick(id, name)"></div>
+<div app-sheet list="sheet.list" visible="sheet.visible" title="{{sheet.title}}" selected-id="sheet.selectedId" select="sClick(id, name)"></div>

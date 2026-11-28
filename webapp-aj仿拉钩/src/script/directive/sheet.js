@@ -8,8 +8,10 @@ angular.module('app').directive('appSheet', [function () {
     scope: {
       list: '=',
       visible: '=',
+      title: '@',
+      selectedId: '=',
       select: '&'
     },
     templateUrl: 'view/template/sheet.html'
-  }
+  };
 }]);

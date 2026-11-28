@@ -1,45 +1,68 @@
-@import "../variable.less";
-@import "../property.less";
-
 .foot {
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: stretch;
   margin: 0;
   padding: 0;
+  padding-bottom: env(safe-area-inset-bottom);
   position: fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  background-color: @bodyBgColor;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: @zFooter;
+  background-color: @surfaceColor;
+  border-top: 1px solid @dividerColor;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.03);
+  list-style: none;
+
   li {
     flex: 1;
-    .fs(14);
-    color: @muteColor;
-    padding: 6.5px;
+    min-height: @footHeight;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: @textMuted;
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+
+    &:active {
+      background-color: @activeBg;
+    }
+
     &.select {
-      background-color: @highlightBgColor;
-      color: @highlightColor;
+      background-color: transparent;
+      color: @brandText;
+
+      .foot-label {
+        font-weight: 600;
+      }
     }
   }
+
   .foot-item {
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-direction: column;
+    gap: 3px;
   }
-  .icon-document {
-    .w(25);
-    .h(21);
-    background: url("../image/document.png") no-repeat;
+
+  .foot-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
   }
-  .icon-search {
-    .w(25);
-    .h(21);
-    background: url("../image/search.png")no-repeat;
-  }
-  .icon-my {
-    .w(25);
-    .h(21);
-    background: url("../image/my.png") no-repeat;
+
+  .foot-label {
+    font-size: 12px;
+    line-height: 1.2;
   }
 }

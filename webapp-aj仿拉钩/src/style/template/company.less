@@ -1,11 +1,63 @@
 .company-info {
-  padding: 20px 15px 15px 85px;
-  img {
-    .w(60);
-    .h(60);
-    left: 15px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 14px 16px;
+  background-color: @surfaceColor;
+  cursor: pointer;
+  transition: background-color 0.15s;
+
+  &:active {
+    background-color: @activeBg;
   }
-  p {
-    margin-top: 0;
+
+  .company-logo {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    border: 1px solid #F0F1F2;
+    background-color: @surfaceColor;
+    object-fit: cover;
+    display: block;
+  }
+
+  .company-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .company-name {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: @textPrimary;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .company-meta {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: @textSecondary;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .company-arrow {
+    flex-shrink: 0;
+    color: @textMuted;
+    display: flex;
+    align-items: center;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
   }
 }

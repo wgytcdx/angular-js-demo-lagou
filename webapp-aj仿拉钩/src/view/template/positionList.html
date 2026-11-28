@@ -1,10 +1,45 @@
-<ul class="position-list">
-    <li ui-sref="position({id: item.id})" class="item p-r" ng-repeat="item in data|filterByObj:filterObj">
-        <img class="logo f-l" ng-src="{{item.imageUrl}}" alt="">
-        <h3 class="title" ng-bind="item.job"></h3>
-        <p class="text" ng-bind="item.companyName + '[' + item.cityName + ']' + ' ' + item.industryName"></p>
-        <p class="text" ng-bind="item.salaryName"></p>
-        <p class="text" ng-bind="item.date"></p>
-        <span ng-if="isFavorite" ng-click="$event.stopPropagation();select(item)" class="icon p-a {{item.select?'star-active':'star'}}"></span>
-    </li>
-</ul>
+<div class="position-list-wrap">
+    <div class="position-skeleton" ng-if="loading">
+        <div class="skeleton-card" ng-repeat="n in [1, 2, 3]">
+            <div class="skeleton-logo"></div>
+            <div class="skeleton-body">
+                <div class="skeleton-line w-60"></div>
+                <div class="skeleton-line w-80"></div>
+                <div class="skeleton-line w-40"></div>
+            </div>
+        </div>
+    </div>
+    <ul class="position-list" ng-show="!loading && filtered.length > 0">
+        <li ui-sref="position({id: item.id})" class="item" ng-repeat="item in filtered = (data | filterByObj:filterObj)">
+            <img class="logo" ng-src="{{item.imageUrl}}" alt="{{item.companyName}}">
+            <div class="content">
+                <div class="row-top">
+                    <h3 class="title" ng-bind="item.job"></h3>
+                    <span class="salary" ng-bind="item.salaryName"></span>
+                </div>
+                <p class="meta" ng-bind="item.companyName + ' · ' + item.cityName + ' · ' + item.industryName"></p>
+                <div class="row-bottom">
+                    <span class="tag" ng-if="item.experience" ng-bind="item.experience"></span>
+                    <span class="tag" ng-if="item.education" ng-bind="item.education"></span>
+                    <span class="state-badge" ng-if="showState && item.state" ng-class="{'is-pass': item.state==='1', 'is-fail': item.state==='-1'}" ng-bind="item.state==='1' ? '面试邀请' : '不合适'"></span>
+                    <span class="date" ng-bind="item.date"></span>
+                </div>
+            </div>
+            <button type="button" ng-if="isFavorite" ng-click="$event.stopPropagation(); select(item)" class="fav-btn" ng-class="{'is-active': item.select}" aria-label="切换收藏">
+                <svg viewBox="0 0 24 24" ng-attr-fill="{{item.select ? 'currentColor' : 'none'}}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+            </button>
+        </li>
+    </ul>
+    <div class="position-empty" ng-if="!loading && data && filtered.length === 0">
+        <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </div>
+        <p class="empty-text" ng-bind="emptyText || '暂无匹配职位'"></p>
+        <button type="button" class="empty-btn" ng-if="emptyActionText" ng-click="emptyAction()" ng-bind="emptyActionText"></button>
+    </div>
+</div>

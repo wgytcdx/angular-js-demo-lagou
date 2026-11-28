@@ -1,34 +1,171 @@
 .me {
-  img {
-    .mt(60);
-    margin-left: auto;
-    margin-right: auto;
+  .me-header {
+    background: linear-gradient(135deg, @brandPrimary 0%, @brandHover 100%);
+    padding: 36px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: @surfaceColor;
   }
+
+  .me-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.88);
+    object-fit: cover;
+    display: block;
+    background-color: @surfaceColor;
+  }
+
   .name {
-    .mt(25);
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    color: @surfaceColor;
   }
-  .btns {
-    .mt(40);
-    button {
-      .w(150);
-      .h(95);
-      .ml(12);
-      .mr(12);
-      background-color: @headBgColor;
-      color: @defaultColor;
-      .fs(16);
-      &.logout {
-        .w(340);
-        .h(40);
-        background-color: @dangerColor;
+
+  .me-sub {
+    margin-top: 4px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .me-menu {
+    margin: 14px 16px 0;
+    background-color: @surfaceColor;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+
+  .me-menu-item {
+    width: 100%;
+    min-height: 54px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid @dividerColor;
+    color: @textPrimary;
+    font-size: 15px;
+    text-align: left;
+    transition: background-color 0.15s;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:active {
+      background-color: @activeBg;
+    }
+
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: @brandTint;
+      color: @brandText;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+
+      &.is-fav {
+        background-color: #FEF3C7;
+        color: #B45309;
+      }
+
+      svg {
+        width: 18px;
+        height: 18px;
+        display: block;
       }
     }
+
+    .menu-arrow {
+      width: 18px;
+      height: 18px;
+      color: @textMuted;
+      flex-shrink: 0;
+    }
   }
+
+  .me-actions {
+    margin: 20px 16px 0;
+  }
+
+  .logout-btn {
+    width: 100%;
+    height: 46px;
+    border-radius: 8px;
+    background-color: @surfaceColor;
+    border: 1px solid #FECACA;
+    color: @dangerColor;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.15s;
+
+    &:active {
+      background-color: @dangerTint;
+    }
+  }
+
+  .me-guest {
+    padding: 72px 24px 32px;
+    text-align: center;
+  }
+
+  .guest-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background-color: @brandTint;
+    color: @brandText;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      width: 36px;
+      height: 36px;
+      display: block;
+    }
+  }
+
+  .guest-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: @textPrimary;
+  }
+
+  .guest-desc {
+    margin: 8px 0 28px;
+    font-size: 13px;
+    color: @textSecondary;
+  }
+
   .login-btn {
-    .mt(200);
-    .w(340);
-    .h(40);
-    color: @defaultColor;
-    background-color: @headBgColor;
+    width: 100%;
+    max-width: 280px;
+    height: 46px;
+    border-radius: 8px;
+    color: @surfaceColor;
+    background-color: @brandPrimary;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.15s;
+
+    &:active {
+      background-color: @brandHover;
+    }
   }
 }

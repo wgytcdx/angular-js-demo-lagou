@@ -1,37 +1,86 @@
-.search-bar {
-  background-color: @headBgColor;
-  padding: 0 10px;
-  position: fixed;
-  left: 0;
-  right: 0;
-  .h(40);
-  .lh(40);
-  img {
-    transform: scale(0.6);
-  }
-  input {
-    background-color: @bodyBgColor;
-    border-radius: 80px;
-    outline: none;
-    color: #999;
-    border:none;
-    .fs(12);
-    .pl(20);
-    .h(20);
-    .w(190);
-  }
-  button {
-    background-color: @headBgColor;
-    .fs(12);
-    &:first-child {
-      color: @defaultColor;
-    }
-    &:last-child {
-      color: @muteColor;
-    }
+.search-page {
+  .tab {
+    top: @searchBarHeight;
   }
 }
 
-h3 {
-  display: none;
+.search-bar {
+  position: sticky;
+  top: 0;
+  z-index: @zHeader;
+  background-color: @brandPrimary;
+  height: @searchBarHeight;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .cancel-btn,
+  .submit-btn {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 0 6px;
+    font-size: 14px;
+    color: @surfaceColor;
+    transition: opacity 0.15s;
+
+    &:active {
+      opacity: 0.75;
+    }
+  }
+
+  .submit-btn {
+    font-weight: 600;
+  }
+
+  .search-input-wrap {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    background-color: @surfaceColor;
+    border-radius: 18px;
+    padding: 0 10px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .search-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: @textMuted;
+      display: block;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      background: transparent;
+      color: @textPrimary;
+      font-size: 13px;
+
+      &::placeholder {
+        color: @textMuted;
+      }
+
+      &::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+      }
+    }
+
+    .clear-btn {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #E5E7EB;
+      color: @textSecondary;
+      font-size: 14px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
 }

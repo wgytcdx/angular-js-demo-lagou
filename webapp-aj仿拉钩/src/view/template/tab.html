@@ -1,3 +1,6 @@
 <ul class="tab">
-    <li ng-click="click(item)" class="ta-c d-ib {{selectId===item.id?'active': ''}}" ng-repeat="item in list" ng-bind="item.name">城市</li>
+    <li ng-click="click(item)" ng-class="{'active': isTabActive(item)}" ng-repeat="item in list">
+        <span class="tab-text" ng-bind="item.name"></span>
+        <span class="tab-caret" ng-if="hasDropdown === 'true'"></span>
+    </li>
 </ul>

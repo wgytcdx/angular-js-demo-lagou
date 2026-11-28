@@ -1,5 +1,12 @@
-<div class="bg-w company-info" ui-sref="company({id: com.id})">
-    <img class="p-a" ng-src="{{com.imageUrl}}" alt="">
-    <p ng-bind="com.name"></p>
-    <p ng-bind="com.industry + '/' + com.state + '/' + com.people"></p>
+<div class="company-info" ui-sref="company({id: com.id})">
+    <img class="company-logo" ng-src="{{com.imageUrl}}" alt="{{com.name}}">
+    <div class="company-body">
+        <p class="company-name" ng-bind="com.name"></p>
+        <p class="company-meta" ng-if="com" ng-bind="com.industry + ' · ' + com.state + ' · ' + com.people"></p>
+    </div>
+    <span class="company-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+    </span>
 </div>

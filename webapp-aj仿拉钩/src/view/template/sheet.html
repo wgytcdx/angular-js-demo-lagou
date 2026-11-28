@@ -1,8 +1,15 @@
-<div class="sheet" ng-show="visible">
-    <div class="wrap">
+<div class="sheet" ng-show="visible" ng-click="visible=false">
+    <div class="wrap" ng-click="$event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title" ng-if="title" ng-bind="title"></div>
         <ul>
-            <li ng-click="select(item)" ng-repeat="item in list" ng-bind="item.name" class="d-b ta-c"></li>
+            <li ng-click="select(item)" ng-repeat="item in list" ng-class="{'is-selected': !item.danger && selectedId !== undefined && item.id === selectedId, 'is-danger': item.danger}">
+                <span ng-bind="item.name"></span>
+                <svg class="sheet-check" ng-if="!item.danger && selectedId !== undefined && item.id === selectedId" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </li>
         </ul>
-        <button class="d-b" ng-click="visible=false">取消</button>
+        <button type="button" class="sheet-cancel" ng-click="visible=false">取消</button>
     </div>
 </div>

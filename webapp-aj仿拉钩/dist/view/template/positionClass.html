@@ -1,11 +1,20 @@
 <div class="position-class">
-    <h5>职业分类</h5>
-    <button ng-click="showPositionList($index)"  class="{{isActive==$index?'active':''}}" ng-repeat="cls in com.positionClass" ng-bind="cls.name"></button>
+    <h5>职位分类</h5>
+    <div class="class-tabs">
+        <button type="button" ng-click="showPositionList($index)" ng-class="{'active': isActive==$index}" ng-repeat="cls in com.positionClass" ng-bind="cls.name"></button>
+    </div>
     <ul>
-        <li class="p-r" ng-repeat="pos in positionList">
-            <p ng-bind="pos.name"></p>
-            <p ng-bind="pos.createDate"></p>
-            <span class="p-a" ng-bind="pos.salary"></span>
+        <li ui-sref="position({id: pos.id})" ng-repeat="pos in positionList">
+            <div class="pos-left">
+                <p class="pos-name" ng-bind="pos.name"></p>
+                <p class="pos-date" ng-bind="pos.createdDate"></p>
+            </div>
+            <div class="pos-right">
+                <span class="pos-salary" ng-bind="pos.salary"></span>
+                <svg class="pos-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </div>
         </li>
     </ul>
 </div>

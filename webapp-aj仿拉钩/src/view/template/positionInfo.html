@@ -1,13 +1,23 @@
-<div class="bg-w position-info p-r">
-    <p>
-        <span ng-bind="pos.name"></span>
-        <span class="ml c-r" ng-bind="pos.salaryName"></span>
+<div class="position-info">
+    <div class="pos-header">
+        <div class="pos-main">
+            <h2 class="pos-title" ng-bind="pos.name"></h2>
+            <span class="pos-salary" ng-bind="pos.salaryName"></span>
+        </div>
+        <button type="button" ng-show="isLogin" ng-click="favorite()" class="pos-fav-btn" ng-class="{'is-active': pos.select}" aria-label="收藏职位">
+            <svg viewBox="0 0 24 24" ng-attr-fill="{{pos.select ? 'currentColor' : 'none'}}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span ng-bind="pos.select ? '已收藏' : '收藏'"></span>
+        </button>
+    </div>
+    <div class="pos-tags">
+        <span class="pos-tag" ng-if="pos.cityName" ng-bind="pos.cityName"></span>
+        <span class="pos-tag" ng-if="pos.experience" ng-bind="pos.experience"></span>
+        <span class="pos-tag" ng-if="pos.education" ng-bind="pos.education"></span>
+    </div>
+    <p class="pos-benefit" ng-if="pos.benefit">
+        <span class="pos-benefit-label">职位诱惑</span>
+        <span ng-bind="pos.benefit"></span>
     </p>
-    <p>
-        <span ng-bind="pos.cityName"></span>
-        <span class="ml" ng-bind="pos.experience"></span>
-        <span class="ml" ng-bind="pos.education"></span>
-    </p>
-    <p ng-bind="pos.benefit"></p>
-    <img ng-show="isLogin" ng-click="favorite()" class="p-a" ng-src="{{imagePath}}" alt="">
 </div>

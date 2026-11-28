@@ -24,10 +24,9 @@ gulp.task('server', ['build'], function () {
   open('http://localhost:1234');
 
   gulp.watch(app.srcPath + 'script/**/*.js', ['js']);
-  gulp.watch('bower_component/**/*', ['lib']);
+  gulp.watch('bower_components/**/*', ['lib']);
   gulp.watch(app.srcPath + '**/*.html', ['html']);
   gulp.watch(app.srcPath + 'data/**/*.json', ['json']);
-  gulp.watch(app.srcPath + 'script/**/*.js', ['js']);
   gulp.watch(app.srcPath + 'style/**/*.less', ['less']);
   gulp.watch(app.srcPath + 'image/**/*', ['image']);
 });

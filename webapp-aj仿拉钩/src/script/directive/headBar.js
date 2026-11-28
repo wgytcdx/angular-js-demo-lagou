@@ -1,7 +1,7 @@
 /**
  * Created by liangweibang on 2017/2/13.
  */
-angular.module('app').directive('appHeadBar', [function () {
+angular.module('app').directive('appHeadBar', ['$state', function ($state) {
   return {
     restrict: 'A',
     replace: true,
@@ -9,10 +9,14 @@ angular.module('app').directive('appHeadBar', [function () {
     scope: {
       text: '@'
     },
-    link: function ($scope, element, attr) {
+    link: function ($scope) {
       $scope.back = function () {
-        window.history.back();
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          $state.go('main');
+        }
       };
     }
-  }
+  };
 }]);

@@ -1,25 +1,61 @@
-.bottom-btn {
-  position: fixed;
-  .h(45);
-  background-color: @headBgColor;
-  left:0;
-  bottom:0;
-  width:100%;
+.position-desc {
+  margin-top: 10px;
+  padding: 16px;
+  background-color: @surfaceColor;
+
+  h5 {
+    margin: 0;
+    padding-left: 10px;
+    border-left: 3px solid @brandPrimary;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: @textPrimary;
+  }
+
+  pre {
+    margin: 12px 0 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.75;
+    color: @textSecondary;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
 }
 
-.position-desc {
-  margin-top:10px;
-  h5 {
-    margin-top: 0;
-    padding-left: 10px;
-    border-bottom: 1px solid #ccc;
-    .h(40);
-    .lh(40);
+.bottom-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: @zFooter;
+  background-color: @surfaceColor;
+  border-top: 1px solid @dividerColor;
+  padding: 10px 16px calc(~"10px + env(safe-area-inset-bottom)");
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.bottom-btn {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  background-color: @brandPrimary;
+  color: @surfaceColor;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.15s;
+
+  &:active {
+    background-color: @brandHover;
   }
-  pre {
-    margin-left: 0;
-    padding-left: 10px;
-    padding-bottom:10px;
-    .fs(14);
+
+  &.is-disabled,
+  &:disabled {
+    background-color: @disabledBg;
+    color: @surfaceColor;
+    cursor: not-allowed;
   }
 }

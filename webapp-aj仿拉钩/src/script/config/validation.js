@@ -6,7 +6,7 @@ angular.module('app').config(['$validationProvider', function ($validationProvid
   var expression = {
     phone: /^1[\d]{10}$/,
     password: function (value) {
-      return value.length > 5;
+      return (value || '').length > 5;
     },
     required: function (value) {
       return !!value;

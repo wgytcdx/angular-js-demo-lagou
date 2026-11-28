@@ -1,7 +1,7 @@
 /**
  * Created by liangweibang on 2017/2/13.
  */
-angular.module('app').directive('appPositionInfo', ['$http', function ($http) {
+angular.module('app').directive('appPositionInfo', ['$http', 'toast', function ($http, toast) {
   return {
     restrict: 'A',
     replace: true,
@@ -11,22 +11,26 @@ angular.module('app').directive('appPositionInfo', ['$http', function ($http) {
       isLogin: '=',
       pos: '='
     },
-    link: function ($scope, element, attr) {
+    link: function ($scope) {
       $scope.$watch('pos', function (newVal) {
         if (newVal) {
           $scope.pos.select = $scope.pos.select || false;
-          $scope.imagePath = $scope.pos.select ? "image/star-active.png" : "image/star.png"
         }
       });
       $scope.favorite = function () {
-        $http.post('/data/favorite.json', {
+        if (!$scope.pos) {
+          return;
+        }
+        $http.post('data/favorite.json', {
           id: $scope.pos.id,
           select: !$scope.pos.select
-        }).then(function (res) {
+        }).then(function () {
           $scope.pos.select = !$scope.pos.select;
-          $scope.imagePath = $scope.pos.select ? 'image/star-active.png' : 'image/star.png';
-        })
-      }
+          toast.show($scope.pos.select ? '已收藏该职位' : '已取消收藏');
+        }, function () {
+          toast.show('操作失败，请重试');
+        });
+      };
     }
-  }
+  };
 }]);

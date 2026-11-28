@@ -1,87 +1,190 @@
 .login {
-  background: url("../image/background.png") no-repeat;
-  background-size: 100% 100%;
-  position: fixed;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  form {
-    .mt(200);
+  position: relative;
+  min-height: 100vh;
+  background: url("../image/background.png") no-repeat center center;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.56) 0%, rgba(15, 23, 42, 0.80) 100%);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    pointer-events: none;
+  }
+
+  .auth-nav {
+    position: relative;
+    z-index: 2;
+    height: @headHeight;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+  }
+
+  .auth-back {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: @surfaceColor;
+    font-size: 14px;
+    font-weight: 500;
+
+    &:active {
+      opacity: 0.75;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+  }
+
+  .auth-main {
+    position: relative;
+    z-index: 2;
+    flex: 1;
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    padding: 16px 20px 40px;
+  }
+
+  .auth-brand {
+    text-align: center;
+    margin-bottom: 24px;
+    color: @surfaceColor;
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+  }
+
+  form {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    border-radius: 14px;
+    background-color: @formBgColor;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+
+    .field-group {
+      margin-bottom: 10px;
+    }
+
     .form-line {
-      .w(300) ;
-      .h(40);
-      .lh(40);
-      margin-left: auto;
-      margin-right: auto;
-      background-color: @formBgColor;
-      &:first-child {
-        border-bottom: 1px solid @defaultColor;
+      display: flex;
+      align-items: center;
+      height: 46px;
+      padding: 0 12px;
+      gap: 10px;
+      background-color: #F7F8FA;
+      border: 1px solid @dividerColor;
+      border-radius: 8px;
+      transition: border-color 0.15s, background-color 0.15s;
+
+      &:focus-within {
+        border-color: @brandPrimary;
+        background-color: @surfaceColor;
       }
-      .account {
-        width: 20%;
-        .h(40);
-        background: url("../image/account.png") no-repeat;
-        background-position: 16px 8px;
-        background-color: @iconBgColor;
-        vertical-align: top;
+
+      .field-icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        color: @textMuted;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        svg {
+          width: 18px;
+          height: 18px;
+          display: block;
+        }
       }
-      .lock {
-        width: 20%;
-        .h(40);
-        background: url("../image/lock.png") no-repeat;
-        background-position: 16px 8px;
-        background-color: @iconBgColor;
-      }
+
       input {
-        width: 80%;
-        .h(38);
-        border-radius: 0;
-        text-indent: 2em;
-        border: none;
-        outline: none;
-        color: @defaultColor;
-        .fs(14);
-        background-color: @formBgColor;
-        &::-webkit-input-placeholder {
-          color: @defaultColor;
-        }
-        &.account-input {
-          .h(38);
-        }
-        &.ng-invalid {
-          &+span {
-            position: absolute;
-            right: 0;
-            color: @dangerColor;
-            text-align: left;
-            font-size: 12px;
-            p {
-              margin: 0;
-            }
-          }
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        background: transparent;
+        color: @textPrimary;
+        font-size: 14px;
+
+        &::placeholder {
+          color: @textMuted;
         }
       }
     }
-    button {
-      .w(300);
-      .h(35);
-      margin-left: auto;
-      margin-right: auto;
-      &.login-btn {
-        margin-top: 75px;
-        background-color: @headBgColor;
-        color: @defaultColor;
-        .fs(14);
+
+    .field-error {
+      min-height: 18px;
+      margin-top: 4px;
+      padding-left: 4px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: @dangerColor;
+
+      p {
+        margin: 0;
       }
-      &.register-btn {
-        background-color: @btnBgColor;
-        margin-top: 20px;
-        .fs(14);
-        color: @headBgColor;
-        border: 1px solid @headBgColor;
+    }
+
+    .login-btn {
+      width: 100%;
+      height: 46px;
+      margin-top: 12px;
+      border-radius: 8px;
+      background-color: @brandPrimary;
+      color: @surfaceColor;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background-color 0.15s;
+
+      &:active {
+        background-color: @brandHover;
+      }
+    }
+
+    .register-btn {
+      width: 100%;
+      height: 44px;
+      margin-top: 12px;
+      border-radius: 8px;
+      background-color: @brandTint;
+      color: @brandText;
+      border: 1px solid rgba(0, 179, 138, 0.35);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.15s;
+
+      &:active {
+        background-color: #D2F1E9;
       }
     }
   }

@@ -1,4 +1,8 @@
-<div class="head ta-c ">
-    <span class="f-l back-btn c-w p-r" ng-click="back()">&lt;</span>
-    <span class="title c-w" ng-bind="text"></span>
+<div class="head head-bar">
+    <button type="button" class="back-btn" ng-click="back()" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+    </button>
+    <span class="title" ng-bind="text"></span>
 </div>

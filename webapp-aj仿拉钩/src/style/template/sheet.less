@@ -1,38 +1,106 @@
 .sheet {
   position: fixed;
+  top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.1);
-  z-index:99;
+  background-color: rgba(15, 23, 42, 0.45);
+  z-index: @zSheetBackdrop;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
   .wrap {
-    position: fixed;
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
-    z-index:100;
-    color: @sheetColor;
-    li, button {
-      background-color: @tabBgColor;
-      .h(50);
-      .lh(50);
-      width: 100%;
+    position: relative;
+    width: 100%;
+    z-index: @zSheetPanel;
+    background-color: @surfaceColor;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.14);
+    overflow: hidden;
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      margin: 10px auto 6px;
+      border-radius: 2px;
+      background-color: #D8DCE3;
     }
-    button {
-      border-radius: 5px;
-      margin-top: 8px;
-      .fs(14 );
-      color: @dangerColor;
+
+    .sheet-title {
+      padding: 6px 20px 12px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: @textSecondary;
+      border-bottom: 1px solid @dividerColor;
     }
+
     ul {
       padding: 0;
       margin: 0;
-      border-radius: 5px;
-      overflow: scroll;
-      max-height: 250px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      max-height: 55vh;
+      list-style: none;
+
       li {
         list-style: none;
-        border-bottom: 1px solid @lineColor;
+        min-height: 48px;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 15px;
+        color: @textPrimary;
+        background-color: @surfaceColor;
+        border-bottom: 1px solid @dividerColor;
+        cursor: pointer;
+        transition: background-color 0.15s;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        &:active {
+          background-color: @activeBg;
+        }
+
+        &.is-selected {
+          color: @brandText;
+          font-weight: 600;
+          background-color: @brandTint;
+        }
+
+        &.is-danger {
+          justify-content: center;
+          color: @dangerColor;
+          font-weight: 600;
+        }
+
+        .sheet-check {
+          width: 18px;
+          height: 18px;
+          color: @brandText;
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    .sheet-cancel {
+      display: block;
+      width: 100%;
+      height: 52px;
+      border-top: 8px solid @pageBg;
+      background-color: @surfaceColor;
+      color: @textSecondary;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background-color 0.15s;
+
+      &:active {
+        background-color: @activeBg;
       }
     }
   }

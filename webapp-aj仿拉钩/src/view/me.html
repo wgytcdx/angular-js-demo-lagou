@@ -1,15 +1,56 @@
-<div class="me ta-c">
+<div class="me page-with-foot">
     <div ng-if="name">
-        <img class="d-b" ng-src="{{image}}" alt="">
-        <span class="name d-b" ng-bind="name"></span>
-        <div class="btns">
-            <button ui-sref="post">投递</button>
-            <button ui-sref="favorite">收藏</button>
-            <button class="logout" ng-click="logout()">退出登录</button>
+        <div class="me-header">
+            <img class="me-avatar" ng-src="{{image || 'image/head.png'}}" alt="用户头像">
+            <span class="name" ng-bind="name"></span>
+            <span class="me-sub">拉勾求职者</span>
+        </div>
+        <div class="me-menu">
+            <button type="button" class="me-menu-item" ui-sref="post">
+                <span class="menu-left">
+                    <span class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                    </span>
+                    <span>投递记录</span>
+                </span>
+                <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+            <button type="button" class="me-menu-item" ui-sref="favorite">
+                <span class="menu-left">
+                    <span class="menu-icon is-fav">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </span>
+                    <span>我的收藏</span>
+                </span>
+                <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+        <div class="me-actions">
+            <button type="button" class="logout-btn" ng-click="openLogoutConfirm()">退出登录</button>
         </div>
     </div>
-    <div ng-hide="name">
-        <button class="login-btn" ui-sref="login">去登陆</button>
+    <div class="me-guest" ng-if="!name">
+        <div class="guest-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </div>
+        <h2 class="guest-title">登录后开启求职之旅</h2>
+        <p class="guest-desc">同步查看简历投递进度与收藏的精选职位</p>
+        <button type="button" class="login-btn" ui-sref="login">去登录</button>
     </div>
 </div>
 <div app-foot></div>
+<div app-sheet list="logoutSheet.list" visible="logoutSheet.visible" title="确定退出当前账号？" select="confirmLogout(id)"></div>

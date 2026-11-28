@@ -1,6 +1,6 @@
 [{
     "id": "p3",
-    "imageUrl": "/image/company-3.png",
+    "imageUrl": "image/company-3.png",
     "job": "销售",
     "companyId": "c3",
     "companyName": "千度",
@@ -19,7 +19,7 @@
     "date": "2016-06-01 11:05"
   }, {
     "id": "p4",
-    "imageUrl": "/image/company-3.png",
+    "imageUrl": "image/company-3.png",
     "job": "产品经理",
     "companyId": "c3",
     "companyName": "千度",
@@ -38,7 +38,7 @@
     "date": "2016-05-01 11:05"
   }, {
     "id": "p1",
-    "imageUrl": "/image/company-1.png",
+    "imageUrl": "image/company-1.png",
     "job": "WEB前端",
     "companyId": "c1",
     "companyName": "慕课网",
@@ -57,18 +57,18 @@
     "date": "2016-06-01 01:05"
   }, {
     "id": "p2",
-    "imageUrl": "/image/company-2.png",
+    "imageUrl": "image/company-2.png",
     "job": "阿语SEM工程师",
     "companyId": "c2",
     "companyName": "六一集团有限公司",
     "cityId": "c1",
     "cityName": "北京",
-    "scaleId": "s3",
+    "scaleId": "s4",
     "scaleName": "500人以上",
     "industryId": "i1",
     "industryName": "互联网",
     "salaryId": "s3",
-    "salaryName": "5k~8k",
+    "salaryName": "5k-8k",
     "experience": "1-3年",
     "education": "本科",
     "benefit": "福利待遇好",

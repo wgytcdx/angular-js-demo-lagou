@@ -9,9 +9,6 @@ angular.module('app').directive('appCompany', [function () {
     scope: {
       isActive: '=',
       com: '='
-    },
-    link: function ($scope, element, attr) {
-      $scope.imagePath = $scope.isActive ? "image/star-active.png" : "image/star.png"
     }
-  }
+  };
 }]);
